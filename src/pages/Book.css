@@ -1,0 +1,95 @@
+.hh-book-page {
+  min-height: calc(100vh - 78px);
+  display: flex;
+  flex-direction: column;
+  background: var(--hh-black);
+}
+.hh-book-container {
+  flex: 1;
+  padding-top: 32px;
+  padding-bottom: 40px;
+  max-width: 780px;
+}
+
+.hh-book-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+}
+.hh-book-progress::before {
+  content: '';
+  position: absolute;
+  top: 15px; left: 6%; right: 6%;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  z-index: 0;
+}
+.hh-progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+.hh-progress-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.15);
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: var(--hh-chrome);
+  font-size: 14px;
+}
+.hh-progress-step.is-active .hh-progress-dot {
+  border-color: var(--hh-blue);
+  background: var(--hh-blue);
+  color: #fff;
+}
+.hh-progress-step.is-done .hh-progress-dot {
+  border-color: var(--hh-blue-light);
+  color: var(--hh-blue-light);
+}
+.hh-progress-label {
+  font-family: var(--font-accent);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--hh-chrome-dim);
+}
+.hh-progress-step.is-active .hh-progress-label { color: var(--hh-white); }
+
+.hh-book-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--hh-charcoal);
+  border: 1px solid rgba(43,159,224,0.25);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 8px;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  color: var(--hh-chrome);
+}
+.hh-book-total strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--hh-blue-light);
+}
+
+@media (max-width: 560px) {
+  .hh-book-container { padding-top: 20px; }
+  .hh-book-progress {
+    margin: 0 auto 18px;
+    width: 200px;
+    max-width: 200px;
+  }
+  .hh-book-progress::before { top: 11px; left: 12%; right: 12%; }
+  .hh-progress-step { gap: 0; }
+  .hh-progress-dot { width: 24px; height: 24px; font-size: 11px; border-width: 2px; }
+  .hh-progress-label { display: none; }
+}

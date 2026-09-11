@@ -1,0 +1,19 @@
+.hh-sticky-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+  background: rgba(16, 19, 23, 0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(43, 159, 224, 0.25);
+  z-index: 50;
+}
+.hh-sticky-bar .btn { flex: 1; }
+.hh-sticky-bar .hh-sticky-back { flex: 0 0 120px; }
+
+@media (max-width: 520px) {
+  .hh-sticky-bar .hh-sticky-back { flex: 0 0 90px; }
+}

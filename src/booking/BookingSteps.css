@@ -1,0 +1,245 @@
+.hh-step { padding: 8px 0 24px; }
+.hh-step-title { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 8px; }
+.hh-step-sub { margin-bottom: 26px; font-size: 15px; }
+.hh-step-loading { color: var(--hh-chrome); font-family: var(--font-accent); }
+
+/* Service step */
+.hh-step-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.hh-step-service-card {
+  position: relative;
+  text-align: left;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 22px;
+  color: var(--hh-off-white);
+}
+.hh-step-service-card.is-selected {
+  border-color: var(--hh-blue);
+  background: var(--hh-charcoal-2);
+  box-shadow: 0 0 0 3px rgba(43,159,224,0.18);
+}
+.hh-step-service-card h3 { font-size: 21px; margin-bottom: 4px; }
+.hh-step-price {
+  font-family: var(--font-display);
+  color: var(--hh-blue-light);
+  font-size: 26px;
+  display: block;
+  margin-bottom: 8px;
+}
+.hh-step-service-card p { font-size: 13.5px; margin-bottom: 12px; }
+.hh-step-service-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+.hh-step-service-card li { display: flex; gap: 7px; font-size: 13px; color: var(--hh-chrome); }
+.hh-step-service-card li svg { color: var(--hh-blue-light); flex-shrink: 0; margin-top: 2px; }
+.hh-step-badge {
+  position: absolute; top: -12px; left: 18px;
+  background: linear-gradient(135deg, var(--hh-blue), var(--hh-blue-dark));
+  color: #fff; font-family: var(--font-accent); font-weight: 700;
+  font-size: 11.5px; padding: 5px 12px; border-radius: 20px;
+}
+
+/* Calendar (Date step) */
+.hh-calendar {
+  max-width: 420px;
+}
+.hh-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.hh-calendar-month {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--hh-white);
+  letter-spacing: 0.4px;
+}
+.hh-calendar-nav {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  color: var(--hh-white);
+  display: flex; align-items: center; justify-content: center;
+}
+.hh-calendar-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.hh-calendar-nav:not(:disabled):hover { border-color: var(--hh-blue-light); color: var(--hh-blue-light); }
+
+.hh-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.hh-calendar-weekdays span {
+  text-align: center;
+  font-family: var(--font-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hh-chrome-dim);
+  letter-spacing: 0.5px;
+}
+
+.hh-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.hh-calendar-blank { aspect-ratio: 1; }
+
+.hh-calendar-cell {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  color: var(--hh-off-white);
+  font-family: var(--font-accent);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hh-calendar-cell.is-today { border-color: rgba(111, 208, 245, 0.5); }
+.hh-calendar-cell.is-selected {
+  border-color: var(--hh-blue);
+  background: var(--hh-blue);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(43,159,224,0.25);
+}
+.hh-calendar-cell.is-disabled {
+  opacity: 0.28;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Time step */
+.hh-time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.hh-time-cell {
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 14px 6px;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  color: var(--hh-off-white);
+}
+.hh-time-cell.is-selected {
+  border-color: var(--hh-blue);
+  background: var(--hh-charcoal-2);
+  box-shadow: 0 0 0 3px rgba(43,159,224,0.18);
+}
+.hh-time-cell.is-booked {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Add-on step */
+.hh-addon-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px 22px;
+  color: var(--hh-off-white);
+  max-width: 520px;
+}
+.hh-addon-card.is-selected {
+  border-color: var(--hh-blue);
+  background: var(--hh-charcoal-2);
+  box-shadow: 0 0 0 3px rgba(43,159,224,0.18);
+}
+.hh-addon-check {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.hh-addon-card.is-selected .hh-addon-check {
+  background: var(--hh-blue);
+  border-color: var(--hh-blue);
+}
+.hh-addon-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.hh-addon-info strong { color: var(--hh-white); font-size: 16px; }
+.hh-addon-info span { font-size: 13.5px; color: var(--hh-chrome); }
+.hh-addon-price {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--hh-blue-light);
+}
+
+/* Info step */
+.hh-info-form { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+.hh-info-form label {
+  display: flex; flex-direction: column; gap: 8px;
+  font-family: var(--font-accent); font-weight: 600; font-size: 14px;
+  color: var(--hh-chrome);
+}
+.hh-optional { font-weight: 400; color: var(--hh-chrome-dim); }
+.hh-info-form input, .hh-info-form textarea {
+  font-family: var(--font-body);
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: var(--hh-white);
+  font-size: 15px;
+}
+.hh-info-form input:focus, .hh-info-form textarea:focus {
+  border-color: var(--hh-blue);
+  outline: none;
+}
+.hh-phone-input {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--hh-charcoal);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 0 14px;
+}
+.hh-phone-input img { width: 20px; height: auto; border-radius: 2px; }
+.hh-phone-input span { color: var(--hh-chrome); font-size: 15px; }
+.hh-phone-input input {
+  border: none; background: transparent; padding: 13px 0; flex: 1;
+}
+.hh-phone-input input:focus { outline: none; }
+
+@media (max-width: 700px) {
+  .hh-step { padding-top: 0; }
+  .hh-step-title { text-align: center; margin-bottom: 4px; }
+  .hh-step-sub { text-align: center; margin-bottom: 14px; }
+  .hh-step-services { grid-template-columns: 1fr; gap: 14px; }
+  .hh-step-service-card { padding: 16px 18px; }
+  .hh-step-service-card h3 { font-size: 18px; margin-bottom: 2px; }
+  .hh-step-price { font-size: 20px; margin-bottom: 4px; }
+  .hh-step-service-card p { font-size: 12.5px; margin-bottom: 8px; }
+  .hh-step-service-card ul { gap: 4px; }
+  .hh-step-service-card li { font-size: 12px; line-height: 1.25; gap: 5px; }
+  .hh-step-service-card li svg { width: 12px; height: 12px; margin-top: 1px; }
+  .hh-step-badge { font-size: 10.5px; padding: 3px 9px; top: -9px; }
+  .hh-calendar { max-width: 100%; }
+  .hh-calendar-cell { font-size: 13px; }
+  .hh-time-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 420px) {
+  .hh-calendar-weekdays span { font-size: 10px; }
+  .hh-calendar-cell { font-size: 12px; border-radius: 6px; }
+  .hh-time-grid { grid-template-columns: repeat(2, 1fr); }
+}

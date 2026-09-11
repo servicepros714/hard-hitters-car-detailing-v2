@@ -1,0 +1,40 @@
+.hh-action-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hh-action-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 400;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    gap: 10px;
+    background: rgba(16, 19, 23, 0.97);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(43, 159, 224, 0.25);
+  }
+  .hh-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border-radius: 8px;
+    font-family: var(--font-accent);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    border: none;
+  }
+  .hh-action-call {
+    background: transparent;
+    border: 2px solid var(--hh-chrome-dim);
+    color: var(--hh-white);
+  }
+  .hh-action-book {
+    background: linear-gradient(135deg, var(--hh-blue), var(--hh-blue-dark));
+    color: #fff;
+  }
+}

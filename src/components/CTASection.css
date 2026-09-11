@@ -1,0 +1,21 @@
+.hh-cta {
+  background: linear-gradient(120deg, var(--hh-blue-dark), var(--hh-blue));
+  padding: 64px 0;
+}
+.hh-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hh-cta h2 {
+  color: #fff;
+  font-size: clamp(26px, 3.4vw, 36px);
+  margin-bottom: 8px;
+}
+.hh-cta p { color: rgba(255,255,255,0.85); }
+.hh-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hh-cta .btn-outline { border-color: rgba(255,255,255,0.6); color: #fff; }
+.hh-cta .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+.hh-cta .btn-primary { background: #fff; color: var(--hh-blue-dark); box-shadow: none; }
