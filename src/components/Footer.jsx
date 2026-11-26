@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="hh-footer-col">
           <h4>Get In Touch</h4>
           <a href={`tel:${BUSINESS.phoneRaw}`}><Phone size={16} /> {BUSINESS.phoneDisplay}</a>
-          <span><MapPin size={16} /> {BUSINESS.address}, we come to you</span>
+          <span><MapPin size={16} /> {BUSINESS.streetAddress}, {BUSINESS.address} {BUSINESS.postalCode}. We come to you.</span>
           <span><Clock size={16} /> {BUSINESS.hours}</span>
         </div>
 

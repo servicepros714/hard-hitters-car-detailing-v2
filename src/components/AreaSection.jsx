@@ -18,7 +18,7 @@ export default function AreaSection() {
         <div className="hh-map">
           <iframe
             title="Map of Cypress, CA"
-            src="https://www.google.com/maps?q=Cypress,+CA&z=12&output=embed"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(BUSINESS.mapQuery)}&z=12&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

@@ -8,6 +8,7 @@ const LINKS = [
   { label: 'Services', href: '/#services' },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'Why Us', href: '/#why-us' },
+  { label: 'Reviews', href: '/#reviews' },
   { label: 'Areas', href: '/#areas' },
   { label: 'FAQ', href: '/#faq' },
 ]

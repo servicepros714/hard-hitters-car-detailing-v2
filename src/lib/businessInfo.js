@@ -11,10 +11,11 @@
 // Canonical domain (no www; www redirects to it).
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://hardhitterscardetailingcypress.site').replace(/\/$/, '')
 
-// Google Business Profile, used in the schema (sameAs) and the reviews line. Leave '' until known.
-export const GOOGLE_PROFILE_URL = ''
+// Google Business Profile, used in the schema (sameAs) and the reviews line. The site follows the
+// profile's address (schema + footer + map). Mobile only: we come to the customer.
+export const GOOGLE_PROFILE_URL = 'https://www.google.com/search?kgmid=/g/11ysxcwjfw&q=Hard+Hitters+Car+Detailing'
 // Shown above the reviews once real reviews are added, e.g. { value: '5.0', count: 12 }.
-export const GOOGLE_RATING = null
+export const GOOGLE_RATING = { value: '5.0', count: 12 }
 
 export const BUSINESS = {
   name: 'Hard Hitters Car Detailing',
@@ -24,6 +25,9 @@ export const BUSINESS = {
   phoneDisplay: '(562) 526-0958',
   phoneSchema: '+1-562-526-0958',
   address: 'Cypress, CA',
+  streetAddress: '4395 Casa Grande Cir',
+  postalCode: '90630',
+  mapQuery: '4395 Casa Grande Cir, Cypress, CA 90630',
   hours: 'Every day, 8 AM – 5 PM',
   source: 'hardhitters-cypress', // must match worker/worker.js
   bookingPrefix: 'HHCD-',
@@ -33,7 +37,15 @@ export const BUSINESS = {
 
 // Real Google reviews only, as { name: 'First L.', text: '...' } (first name + last initial, typos
 // fixed; leave out reviews that read like a shop visit). The section stays hidden while empty.
-export const REVIEWS = []
+// Left out: Nathan C. and Brandon L. (same as reviews already shown) and the handle "Spam Spam".
+export const REVIEWS = [
+  { name: 'Kellee', text: 'Hands down the best detailing experience I’ve had. Great service, amazing results, and reasonable prices. My Mercedes looks fantastic!' },
+  { name: 'Stan', text: 'Super impressed with the attention to detail. They didn’t miss a single spot. Highly recommend.' },
+  { name: 'Manuel G.', text: 'Good job. My car was immaculate.' },
+  { name: 'Jahir C.', text: '10/10 experience, my car looks wonderful!' },
+  { name: 'Ivan M.', text: 'Best service in the city.' },
+  { name: 'Gloria', text: 'Customer service was great, kind people.' },
+]
 
 // Home page FAQ. Shown on the page and used for the FAQPage schema, so keep both in sync.
 export const FAQS = [
