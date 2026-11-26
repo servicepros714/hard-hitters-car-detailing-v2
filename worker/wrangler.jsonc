@@ -1,0 +1,17 @@
+// Worker hard-hitters-car-detailing-v2 on the Austin80565 account (same D1 as Hard Coat, Luna Glow, Montek,
+// Fox Car, Imperial Shine, Sleek Finish).
+{
+  "name": "hard-hitters-car-detailing-v2",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "account_id": "192b5fddc0dcdc17ef01354c4ec6f89a",
+  "workers_dev": true,
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "detailing-bookings",
+      "database_id": "317a418e-7557-4e95-85e9-fb60f032dccd"
+    }
+  ]
+}

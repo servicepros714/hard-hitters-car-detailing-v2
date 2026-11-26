@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { format } from 'date-fns'
 import toast from 'react-hot-toast'
 import ServiceStep from '../booking/ServiceStep.jsx'
@@ -16,10 +16,12 @@ const STEP_LABELS = ['Service', 'Add-On', 'Date', 'Time', 'Your Info']
 export default function Book() {
   const location = useLocation()
   const navigate = useNavigate()
-  const preselect = location.state?.preselect
+  const [params] = useSearchParams()
+  const preselect = location.state?.preselect || params.get('package')
 
   const [step, setStep] = useState(0)
-  const [serviceId, setServiceId] = useState(preselect && preselect !== 'exterior' ? preselect : 'premium')
+  // The Exterior Wash is only an add-on: an interior package is always selected.
+  const [serviceId, setServiceId] = useState(preselect === 'basic' || preselect === 'premium' ? preselect : 'premium')
   const [addExterior, setAddExterior] = useState(preselect === 'exterior')
   const [date, setDate] = useState(null)
   const [time, setTime] = useState(null)
@@ -72,6 +74,7 @@ export default function Book() {
   return (
     <div className="hh-book-page">
       <div className="container hh-book-container">
+        <h1 className="hh-sr-only">Book mobile car detailing in Cypress</h1>
         <div className="hh-book-progress">
           {STEP_LABELS.map((label, i) => (
             <div key={label} className={`hh-progress-step ${i === step ? 'is-active' : ''} ${i < step ? 'is-done' : ''}`}>

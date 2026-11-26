@@ -4,16 +4,18 @@ import {
   getDay, format, isSameDay, isSameMonth, isToday, startOfDay, isBefore,
 } from 'date-fns'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { caNow, hasOpenSlots, MAX_DAYS_AHEAD } from '../lib/slots.js'
 import './BookingSteps.css'
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const MAX_MONTHS_AHEAD = 2 // how far forward the customer can browse
 
 export default function DateStep({ selectedDate, onSelect }) {
-  const today = useMemo(() => startOfDay(new Date()), [])
+  // Today in California, as a local date at midnight.
+  const today = useMemo(() => { const [y, m, d] = caNow().date.split('-').map(Number); return new Date(y, m - 1, d) }, [])
+  const lastDay = useMemo(() => new Date(today.getFullYear(), today.getMonth(), today.getDate() + MAX_DAYS_AHEAD), [today])
   const [viewMonth, setViewMonth] = useState(startOfMonth(today))
 
-  const maxMonth = useMemo(() => startOfMonth(addMonths(today, MAX_MONTHS_AHEAD)), [today])
+  const maxMonth = useMemo(() => startOfMonth(lastDay), [lastDay])
 
   const days = useMemo(() => {
     const start = startOfMonth(viewMonth)
@@ -29,7 +31,7 @@ export default function DateStep({ selectedDate, onSelect }) {
   return (
     <div className="hh-step">
       <h2 className="hh-step-title">Pick a date</h2>
-      <p className="hh-step-sub">Availability shown in Pacific Time. We're closed Sundays.</p>
+      <p className="hh-step-sub">Open every day. Availability shown in Pacific Time, up to {MAX_DAYS_AHEAD} days ahead.</p>
 
       <div className="hh-calendar">
         <div className="hh-calendar-header">
@@ -64,8 +66,8 @@ export default function DateStep({ selectedDate, onSelect }) {
           ))}
           {days.map(day => {
             const isPast = isBefore(day, today)
-            const isSunday = getDay(day) === 0
-            const disabled = isPast || isSunday
+            const tooFar = isBefore(lastDay, day)
+            const disabled = isPast || tooFar || !hasOpenSlots(format(day, 'yyyy-MM-dd'))
             const selected = selectedDate && isSameDay(day, selectedDate)
             const todayFlag = isToday(day)
 

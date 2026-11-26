@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { Phone, ShieldCheck, Sparkles } from 'lucide-react'
+import { Phone, Droplets, Sparkles } from 'lucide-react'
 import { BUSINESS } from '../lib/businessInfo.js'
 import './Hero.css'
 
@@ -9,14 +9,14 @@ export default function Hero() {
     <section className="hh-hero">
       <div className="hh-hero-left">
         <div className="hh-hero-left-inner container">
-          <span className="eyebrow">MOBILE DETAILING · {BUSINESS.city.toUpperCase()}, CA</span>
-          <h1 className="hh-hero-title">
+          <h1 className="eyebrow hh-hero-h1">Mobile car detailing in {BUSINESS.city}, CA</h1>
+          <p className="hh-hero-title">
             WE HIT<br />EVERY SPOT.
-          </h1>
+          </p>
           <p className="hh-hero-sub">
-            Hard Hitters brings a full-contact clean straight to your driveway.
-            Triple-stage vacuuming, deep interior shampoo, and a hand-washed
-            shine — booked online in under two minutes.
+            Hard Hitters brings a full-contact clean straight to your driveway,
+            with our own water and power. Triple-stage vacuuming, deep interior
+            shampoo, and an optional hand-washed shine, booked online.
           </p>
           <div className="hh-hero-ctas">
             <button className="btn btn-primary btn-lg" onClick={() => navigate('/book')}>
@@ -27,23 +27,23 @@ export default function Hero() {
             </a>
           </div>
           <div className="hh-hero-trust">
-            <span><ShieldCheck size={17} /> Fully Insured</span>
+            <span><Droplets size={17} /> Own Water &amp; Power</span>
             <span><Sparkles size={17} /> Satisfaction Guaranteed</span>
           </div>
         </div>
       </div>
 
       <div className="hh-hero-right">
-        <img src="/images/foam-wash.jpg" alt="Car being hand-washed with thick foam soap" />
+        <img src="/images/foam-wash.webp" alt="Car being hand-washed with thick foam soap" />
         <div className="hh-hero-right-overlay" />
         <div className="hh-hero-stats">
           <div>
-            <strong>500+</strong>
-            <span>Cars Detailed</span>
+            <strong>$150</strong>
+            <span>Interior details from</span>
           </div>
           <div>
-            <strong>5.0</strong>
-            <span>Average Rating</span>
+            <strong>7 days</strong>
+            <span>8 AM – 5 PM</span>
           </div>
           <div>
             <strong>30 min</strong>

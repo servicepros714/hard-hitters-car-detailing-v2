@@ -1,11 +1,11 @@
-import { Home, Timer, Droplets, Star } from 'lucide-react'
+import { Home, CalendarCheck, Droplets, ShieldCheck } from 'lucide-react'
 import './WhyUsSection.css'
 
 const POINTS = [
-  { icon: Home, title: 'We come to you', desc: 'Driveway, office lot, or apartment complex — we bring the full setup to wherever your car is parked.' },
-  { icon: Timer, title: 'On-time, every time', desc: 'Book a 30-minute slot online and get a confirmation instantly — no back-and-forth calls.' },
+  { icon: Home, title: 'We come to you', desc: 'Driveway, office lot, or apartment complex. We bring our own water and power to wherever your car is parked.' },
+  { icon: CalendarCheck, title: 'Book any day', desc: 'Pick a 30-minute start time online, every day from 8 AM to 5 PM. No back-and-forth calls.' },
   { icon: Droplets, title: 'Deep-clean method', desc: 'Triple-stage vacuuming and cloth extraction pull out what a quick wipe-down leaves behind.' },
-  { icon: Star, title: '5.0-rated crew', desc: 'Hundreds of Cypress and Rossmoor drivers keep coming back for the same hard-hitting result.' },
+  { icon: ShieldCheck, title: 'Satisfaction guarantee', desc: 'Eco-friendly products, the same price for any vehicle, and if something is not right we make it right.' },
 ]
 
 export default function WhyUsSection() {

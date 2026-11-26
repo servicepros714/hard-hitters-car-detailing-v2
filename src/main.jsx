@@ -1,17 +1,19 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { Toaster } from 'react-hot-toast'
 import App from './App.jsx'
 import './index.css'
+import './seo.css' // last, so its rules win
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <App />
-      <Toaster position="top-center" toastOptions={{
-        style: { background: '#181c21', color: '#f5f7f9', border: '1px solid #2b9fe0' }
-      }} />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+// Prerendered pages already have HTML in #root: hydrate it. Booking pages are empty: render.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app)
+else ReactDOM.createRoot(root).render(app)

@@ -1,89 +1,72 @@
 import { useState } from 'react'
-import {
-  CardNumberElement, CardExpiryElement, CardCvcElement,
-  ExpressCheckoutElement, useStripe, useElements,
-} from '@stripe/react-stripe-js'
+import { ExpressCheckoutElement, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Lock, Tag } from 'lucide-react'
-import { createBooking, markBookingPaid, markBookingPayLater } from '../lib/bookingDb.js'
-import { createPaymentIntent } from '../lib/stripeClient.js'
+import { createBooking, createPaymentIntent } from '../lib/bookingDb.js'
 
-const CARD_STYLE = {
-  style: {
-    base: {
-      color: '#f5f7f9',
-      fontFamily: 'Manrope, sans-serif',
-      fontSize: '15px',
-      '::placeholder': { color: '#8b9299' },
-    },
-    invalid: { color: '#e05a5a' },
-  },
-}
+// Pending card booking, kept for wallets/banks that redirect back to /confirmation.
+export const PENDING_KEY = 'hh-pending-booking'
 
-export default function CheckoutForm({ booking }) {
+export default function CheckoutForm({ booking, couponApplied, setCouponApplied, finalTotal }) {
   const stripe = useStripe()
   const elements = useElements()
   const navigate = useNavigate()
 
   const [coupon, setCoupon] = useState('')
-  const [couponApplied, setCouponApplied] = useState(false)
   const [processing, setProcessing] = useState(false)
-
-  const discount = couponApplied ? 15 : 0
-  const finalTotal = Math.max(booking.total - discount, 0)
+  const [expressReady, setExpressReady] = useState(false)
+  const code = couponApplied ? 'PREPAY' : ''
 
   const applyCoupon = () => {
     if (coupon.trim().toUpperCase() === 'PREPAY') {
       setCouponApplied(true)
-      toast.success('PREPAY applied — $15 off!')
+      toast.success('PREPAY applied: $15 off')
     } else {
       toast.error('Invalid coupon code')
     }
   }
 
-  async function reserveBooking(paymentStatus) {
-    return createBooking({
-      date: booking.date,
-      time: booking.time,
-      service: booking.service,
-      name: booking.form.name,
-      phone: booking.form.phone,
-      email: booking.form.email,
-      vehicle: booking.form.vehicle,
-      address: booking.form.address,
-      notes: booking.form.notes,
-      payment_status: paymentStatus,
-    })
+  const done = (res, paid) => navigate('/confirmation', {
+    state: { ...booking, bookingId: res.id, total: res.total ?? finalTotal, paid },
+  })
+
+  const fail = (err) => {
+    // 409: the time was just taken; the Worker's message says whether a payment was refunded.
+    toast.error(err.message || 'Payment failed. Please try again.', { duration: 9000 })
+    if (err.status === 409) navigate('/book')
   }
 
-  async function handleCardPayment(e) {
-    e.preventDefault()
-    if (!stripe || !elements) return
+  // Card form and Express Checkout buttons (Link, Apple Pay, Google Pay) both end here.
+  async function pay(e) {
+    e?.preventDefault?.()
+    if (!stripe || !elements || processing) return
     setProcessing(true)
     try {
-      const created = await reserveBooking('Pay Later')
-      const bookingId = created?.id
-
-      const { clientSecret } = await createPaymentIntent({
-        amountCents: Math.round(finalTotal * 100),
-        bookingId,
-        email: booking.form.email,
-      })
-
-      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
-        payment_method: {
-          card: elements.getElement(CardNumberElement),
-          billing_details: { name: booking.form.name, email: booking.form.email, phone: booking.form.phone },
+      const { error: submitError } = await elements.submit()
+      if (submitError) throw new Error(submitError.message)
+      const { clientSecret } = await createPaymentIntent(booking, code)
+      try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ booking, coupon: code })) } catch { /* ignore */ }
+      const { error, paymentIntent } = await stripe.confirmPayment({
+        elements,
+        clientSecret,
+        confirmParams: {
+          return_url: `${window.location.origin}/confirmation`,
+          receipt_email: booking.form.email,
+          payment_method_data: { billing_details: { name: booking.form.name, email: booking.form.email, phone: booking.form.phone } },
         },
+        redirect: 'if_required',
       })
-
       if (error) throw new Error(error.message)
-
-      await markBookingPaid(bookingId, paymentIntent.id)
-      navigate('/confirmation', { state: { ...booking, bookingId, total: finalTotal, paid: true } })
+      if (paymentIntent && ['succeeded', 'processing'].includes(paymentIntent.status)) {
+        const res = await createBooking(booking, { paymentIntentId: paymentIntent.id, coupon: code })
+        try { sessionStorage.removeItem(PENDING_KEY) } catch { /* ignore */ }
+        done(res, true)
+      } else {
+        throw new Error('Payment was not completed. Please try again.')
+      }
     } catch (err) {
-      toast.error(err.message || 'Payment failed. Please try again.')
+      fail(err)
     } finally {
       setProcessing(false)
     }
@@ -92,42 +75,10 @@ export default function CheckoutForm({ booking }) {
   async function handlePayLater() {
     setProcessing(true)
     try {
-      const created = await reserveBooking('Pay Later')
-      await markBookingPayLater(created?.id)
-      navigate('/confirmation', { state: { ...booking, bookingId: created?.id, total: finalTotal, paid: false } })
+      const res = await createBooking(booking)
+      done(res, false)
     } catch (err) {
-      toast.error(err.message || 'Could not reserve your slot. Please try again.')
-    } finally {
-      setProcessing(false)
-    }
-  }
-
-  async function handleExpressConfirm(event) {
-    if (!stripe || !elements) return
-    setProcessing(true)
-    try {
-      const created = await reserveBooking('Pay Later')
-      const bookingId = created?.id
-
-      const { clientSecret } = await createPaymentIntent({
-        amountCents: Math.round(finalTotal * 100),
-        bookingId,
-        email: booking.form.email,
-      })
-
-      const { error, paymentIntent } = await stripe.confirmPayment({
-        elements,
-        clientSecret,
-        confirmParams: { return_url: window.location.origin + '/confirmation' },
-        redirect: 'if_required',
-      })
-
-      if (error) throw new Error(error.message)
-
-      await markBookingPaid(bookingId, paymentIntent.id)
-      navigate('/confirmation', { state: { ...booking, bookingId, total: finalTotal, paid: true } })
-    } catch (err) {
-      toast.error(err.message || 'Payment failed. Please try again.')
+      fail(err)
     } finally {
       setProcessing(false)
     }
@@ -135,30 +86,26 @@ export default function CheckoutForm({ booking }) {
 
   return (
     <div className="hh-checkout-grid">
-      <form className="hh-checkout-form" onSubmit={handleCardPayment}>
+      <form className="hh-checkout-form" onSubmit={pay}>
         <div className="hh-express-wrap">
-          <ExpressCheckoutElement onConfirm={handleExpressConfirm} />
-          <div className="hh-express-divider"><span>or pay with card</span></div>
+          <div className={`express${expressReady ? ' is-ready' : ''}`}>
+            <ExpressCheckoutElement
+              onConfirm={() => pay()}
+              onReady={(ev) => setExpressReady(Boolean(ev?.availablePaymentMethods))}
+              options={{ buttonHeight: 48 }}
+            />
+          </div>
+          {expressReady && <div className="hh-express-divider"><span>or pay with card</span></div>}
         </div>
 
-        <label>Card Number
-          <div className="hh-card-field"><CardNumberElement options={CARD_STYLE} /></div>
-        </label>
-        <div className="hh-card-row">
-          <label>Expiry
-            <div className="hh-card-field"><CardExpiryElement options={CARD_STYLE} /></div>
-          </label>
-          <label>CVC
-            <div className="hh-card-field"><CardCvcElement options={CARD_STYLE} /></div>
-          </label>
-        </div>
+        <PaymentElement options={{ layout: 'tabs', defaultValues: { billingDetails: { name: booking.form.name, email: booking.form.email, phone: booking.form.phone } } }} />
 
         <div className="hh-coupon-row">
           <div className="hh-coupon-input">
             <Tag size={16} />
             <input
               type="text"
-              placeholder="Coupon code (try PREPAY)"
+              placeholder="Coupon code (PREPAY)"
               value={coupon}
               disabled={couponApplied}
               onChange={(e) => setCoupon(e.target.value)}
@@ -174,7 +121,7 @@ export default function CheckoutForm({ booking }) {
         </button>
 
         <button type="button" className="hh-pay-later" onClick={handlePayLater} disabled={processing}>
-          Reserve now, pay at appointment
+          Reserve now, pay at appointment (${booking.total.toFixed(2)})
         </button>
       </form>
 

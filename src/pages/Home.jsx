@@ -3,6 +3,9 @@ import Hero from '../components/Hero.jsx'
 import ServicesSection from '../components/ServicesSection.jsx'
 import GallerySection from '../components/GallerySection.jsx'
 import WhyUsSection from '../components/WhyUsSection.jsx'
+import AreaSection from '../components/AreaSection.jsx'
+import ReviewsSection from '../components/ReviewsSection.jsx'
+import FaqSection from '../components/FaqSection.jsx'
 import CTASection from '../components/CTASection.jsx'
 
 export default function Home() {
@@ -26,6 +29,9 @@ export default function Home() {
       <div className="reveal"><ServicesSection /></div>
       <div className="reveal"><GallerySection /></div>
       <div className="reveal"><WhyUsSection /></div>
+      <AreaSection />
+      <ReviewsSection />
+      <FaqSection />
       <CTASection />
     </>
   )

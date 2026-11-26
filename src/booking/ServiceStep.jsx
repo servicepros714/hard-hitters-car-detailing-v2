@@ -18,7 +18,7 @@ export default function ServiceStep({ selectedId, onSelect }) {
             className={`hh-step-service-card ${selectedId === s.id ? 'is-selected' : ''}`}
             onClick={() => onSelect(s.id)}
           >
-            {s.popular && <span className="hh-step-badge">Most Booked</span>}
+            {s.popular && <span className="hh-step-badge">Most Complete</span>}
             <h3>{s.name}</h3>
             <span className="hh-step-price">${s.price}</span>
             <p>{s.tagline}</p>
